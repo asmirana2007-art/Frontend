@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WellPath AI – Employee Productivity & Burnout Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
+        </svg>
+      </div>
+      <span class="logo-text">WellPath<span class="logo-ai">AI</span></span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.9"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.5"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.5"/></svg>
+        <span>Overview</span>
+      </a>
+      <a href="#" class="nav-item" data-section="analytics">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M4 20V14M8 20V10M12 20V6M16 20V12M20 20V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Analytics</span>
+      </a>
+      <a href="#" class="nav-item" data-section="sentiment">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Sentiment</span>
+      </a>
+      <a href="#" class="nav-item" data-section="mood">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8.5 14s1.5 2 3.5 2 3.5-2 3.5-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 9h.01M15 9h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span>Mood Detection</span>
+        <span class="nav-badge pulse-dot"></span>
+      </a>
+
+      <div class="nav-section-label">Productivity</div>
+      <a href="#" class="nav-item" data-section="tasks">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Task Manager</span>
+      </a>
+      <a href="#" class="nav-item" data-section="report">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="10 9 9 9 8 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Weekly Report</span>
+      </a>
+      <a href="#" class="nav-item" data-section="gamification">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Achievements</span>
+      </a>
+
+      <div class="nav-section-label">AI</div>
+      <a href="#" class="nav-item" data-section="chat">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z" fill="currentColor" opacity="0.3"/><path d="M12 6a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4z" fill="currentColor"/></svg>
+        <span>Burnout Buddy</span>
+        <span class="nav-tag">AI</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-mini">
+        <div class="user-avatar-sm">A</div>
+        <div class="user-info-sm">
+          <span class="user-name-sm">Alex Chen</span>
+          <span class="user-role-sm">Product Manager</span>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" class="settings-icon"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <!-- Top Navbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebarToggle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="search-wrap">
+          <svg class="search-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="text" class="search-input" placeholder="Search employees, insights…"/>
+          <span class="search-shortcut">⌘K</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-btn" title="Notifications">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="topbar-btn" title="Calendar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <div class="topbar-divider"></div>
+        <div class="user-profile">
+          <div class="user-avatar">A</div>
+          <div class="user-details">
+            <span class="user-name">Alex Chen</span>
+            <span class="user-role">Product Manager</span>
+          </div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="content" id="mainContent">
+
+      <!-- ====== SECTION: DASHBOARD ====== -->
+      <section class="page-section active" id="section-dashboard">
+        <div class="section-header">
+          <div>
+            <h1 class="greeting">Good morning, Alex 👋</h1>
+            <p class="greeting-sub">Here's your wellness snapshot for today — <span class="date-chip" id="currentDate"></span></p>
+          </div>
+          <div class="header-actions">
+            <button class="btn-outline">Export Report</button>
+            <button class="btn-primary">+ Add Employee</button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <!-- Burnout Score -->
+          <div class="kpi-card burnout-card">
+            <div class="kpi-card-header">
+              <div class="kpi-label">
+                <span class="kpi-dot red-dot"></span>
+                Burnout Score
+              </div>
+              <span class="kpi-trend negative">↑ 18%</span>
+            </div>
+            <div class="kpi-body">
+              <div class="circular-progress-wrap">
+                <svg class="circular-progress" viewBox="0 0 80 80">
+                  <circle class="cp-bg" cx="40" cy="40" r="32"/>
+                  <circle class="cp-fill burnout-fill" cx="40" cy="40" r="32" id="burnoutCircle"/>
+                </svg>
+                <div class="cp-center">
+                  <span class="cp-value" id="burnoutValue">72</span>
+                  <span class="cp-unit">/100</span>
+                </div>
+              </div>
+              <div class="kpi-meta">
+                <div class="kpi-status-tag warning">High Risk</div>
+                <p class="kpi-desc">Burnout risk elevated this week. Consider reducing workload.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Productivity Score -->
+          <div class="kpi-card productivity-card">
+            <div class="kpi-card-header">
+              <div class="kpi-label">
+                <span class="kpi-dot blue-dot"></span>
+                Productivity
+              </div>
+              <span class="kpi-trend positive">↑ 5%</span>
+            </div>
+            <div class="kpi-body">
+              <div class="big-number">
+                <span class="big-num" id="productivityValue">84</span>
+                <span class="big-unit">%</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-track">
+                  <div class="progress-bar-fill blue-fill" style="width: 84%"></div>
+                </div>
+                <div class="progress-labels">
+                  <span>0</span><span>Target: 85%</span>
+                </div>
+              </div>
+              <div class="kpi-spark">
+                <canvas id="productivitySparkline" width="120" height="40"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mood Status -->
+          <div class="kpi-card mood-card">
+            <div class="kpi-card-header">
+              <div class="kpi-label">
+                <span class="kpi-dot purple-dot"></span>
+                Mood Status
+              </div>
+              <span class="kpi-time">Live</span>
+            </div>
+            <div class="kpi-body mood-body">
+              <div class="mood-emoji-large" id="moodEmoji">😓</div>
+              <div class="mood-info">
+                <div class="mood-label" id="moodLabel">Fatigued</div>
+                <div class="mood-sublabel">Detected 8 min ago</div>
+                <div class="mood-tags">
+                  <span class="mood-tag stressed">Stressed</span>
+                  <span class="mood-tag low-energy">Low Energy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workload Index -->
+          <div class="kpi-card workload-card">
+            <div class="kpi-card-header">
+              <div class="kpi-label">
+                <span class="kpi-dot orange-dot"></span>
+                Workload Index
+              </div>
+              <span class="kpi-trend negative">↑ 12%</span>
+            </div>
+            <div class="kpi-body">
+              <div class="workload-gauge">
+                <div class="gauge-segments">
+                  <div class="gauge-seg low active"></div>
+                  <div class="gauge-seg med active"></div>
+                  <div class="gauge-seg high active"></div>
+                  <div class="gauge-seg critical"></div>
+                </div>
+                <div class="gauge-label">High</div>
+              </div>
+              <div class="workload-stats">
+                <div class="wl-stat"><span class="wl-num">5</span><span class="wl-lbl">Meetings Today</span></div>
+                <div class="wl-stat"><span class="wl-num">12</span><span class="wl-lbl">Open Tasks</span></div>
+                <div class="wl-stat"><span class="wl-num">3</span><span class="wl-lbl">Deadlines</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom row -->
+        <div class="bottom-grid">
+          <!-- Quick insights -->
+          <div class="card insights-card">
+            <div class="card-header-row">
+              <h3 class="card-title">AI Insights</h3>
+              <span class="card-badge">3 new</span>
+            </div>
+            <div class="insight-list">
+              <div class="insight-item insight-warning">
+                <div class="insight-icon">⚠️</div>
+                <div class="insight-text">
+                  <strong>Burnout increasing by 18% this week</strong>
+                  <span>Consider scheduling recovery time on Friday afternoon.</span>
+                </div>
+              </div>
+              <div class="insight-item insight-info">
+                <div class="insight-icon">📊</div>
+                <div class="insight-text">
+                  <strong>Peak productivity window: 9–11 AM</strong>
+                  <span>Deep work tasks perform 34% better in this window.</span>
+                </div>
+              </div>
+              <div class="insight-item insight-success">
+                <div class="insight-icon">✅</div>
+                <div class="insight-text">
+                  <strong>3-day streak maintained</strong>
+                  <span>You've hit your daily wellness check-in goal.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team Overview -->
+          <div class="card team-card">
+            <div class="card-header-row">
+              <h3 class="card-title">Team Health</h3>
+              <button class="card-link">View All →</button>
+            </div>
+            <div class="team-list">
+              <div class="team-member">
+                <div class="tm-avatar" style="background:#E8F4FD;color:#3B82F6">S</div>
+                <div class="tm-info"><span class="tm-name">Sarah K.</span><span class="tm-role">Designer</span></div>
+                <div class="tm-score good">78</div>
+                <div class="tm-bar"><div style="width:78%;background:#22C55E"></div></div>
+              </div>
+              <div class="team-member">
+                <div class="tm-avatar" style="background:#FEF3C7;color:#D97706">M</div>
+                <div class="tm-info"><span class="tm-name">Marcus J.</span><span class="tm-role">Engineer</span></div>
+                <div class="tm-score warn">51</div>
+                <div class="tm-bar"><div style="width:51%;background:#F59E0B"></div></div>
+              </div>
+              <div class="team-member">
+                <div class="tm-avatar" style="background:#FCE7F3;color:#EC4899">P</div>
+                <div class="tm-info"><span class="tm-name">Priya S.</span><span class="tm-role">Analyst</span></div>
+                <div class="tm-score crit">29</div>
+                <div class="tm-bar"><div style="width:29%;background:#EF4444"></div></div>
+              </div>
+              <div class="team-member">
+                <div class="tm-avatar" style="background:#ECFDF5;color:#10B981">D</div>
+                <div class="tm-info"><span class="tm-name">David L.</span><span class="tm-role">Marketing</span></div>
+                <div class="tm-score good">88</div>
+                <div class="tm-bar"><div style="width:88%;background:#22C55E"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== SECTION: ANALYTICS ====== -->
+      <section class="page-section" id="section-analytics">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Burnout Analytics</h1>
+            <p class="section-sub">Track burnout patterns across your team over time</p>
+          </div>
+          <div class="header-actions">
+            <div class="time-filter">
+              <button class="tf-btn active">7D</button>
+              <button class="tf-btn">30D</button>
+              <button class="tf-btn">90D</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-card">
+          <div class="alert-icon">🔥</div>
+          <div class="alert-text">
+            <strong>Burnout increasing by 18% this week</strong>
+            <span>Team average rose from 52 to 67. Consider scheduling team wellness sessions.</span>
+          </div>
+          <button class="alert-action">Take Action</button>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="card chart-card wide">
+            <div class="card-header-row">
+              <h3 class="card-title">Burnout Score Over Time</h3>
+              <div class="chart-legend">
+                <span class="leg-item"><span class="leg-dot" style="background:#7C3AED"></span>Team Avg</span>
+                <span class="leg-item"><span class="leg-dot" style="background:#EC4899"></span>Alex</span>
+                <span class="leg-item leg-threshold"><span class="leg-dash"></span>Threshold</span>
+              </div>
+            </div>
+            <canvas id="burnoutChart" height="200"></canvas>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <h3 class="card-title">Burnout Breakdown</h3>
+            </div>
+            <canvas id="burnoutDonut" height="200"></canvas>
+            <div class="donut-legend">
+              <div class="dl-row"><span class="dl-dot" style="background:#EF4444"></span><span>High Risk</span><span class="dl-val">24%</span></div>
+              <div class="dl-row"><span class="dl-dot" style="background:#F59E0B"></span><span>Moderate</span><span class="dl-val">41%</span></div>
+              <div class="dl-row"><span class="dl-dot" style="background:#22C55E"></span><span>Healthy</span><span class="dl-val">35%</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row"><h3 class="card-title">Weekly Patterns</h3></div>
+            <canvas id="weeklyBar" height="200"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== SECTION: SENTIMENT ====== -->
+      <section class="page-section" id="section-sentiment">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Sentiment Intelligence</h1>
+            <p class="section-sub">AI-powered analysis of communication sentiment</p>
+          </div>
+          <div class="sentiment-summary-pills">
+            <span class="spill positive">😊 Positive: 42%</span>
+            <span class="spill neutral">😐 Neutral: 31%</span>
+            <span class="spill stressed">😰 Stressed: 27%</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3 class="card-title">Recent Communications</h3>
+            <div class="filter-tabs">
+              <button class="ftab active">All</button>
+              <button class="ftab">Email</button>
+              <button class="ftab">Chat</button>
+              <button class="ftab">Meetings</button>
+            </div>
+          </div>
+          <div class="sentiment-list" id="sentimentList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="sentiment-stats-grid">
+          <div class="card sentiment-stat-card">
+            <div class="stat-circle positive-circle">42%</div>
+            <div class="stat-label">Positive Tone</div>
+            <div class="stat-change positive">↑ 8% vs last week</div>
+          </div>
+          <div class="card sentiment-stat-card">
+            <div class="stat-circle neutral-circle">31%</div>
+            <div class="stat-label">Neutral Tone</div>
+            <div class="stat-change">Stable</div>
+          </div>
+          <div class="card sentiment-stat-card">
+            <div class="stat-circle stressed-circle">27%</div>
+            <div class="stat-label">Stress Detected</div>
+            <div class="stat-change negative">↑ 5% vs last week</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== SECTION: MOOD ====== -->
+      <section class="page-section" id="section-mood">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Mood Detection</h1>
+            <p class="section-sub">Real-time emotional intelligence from behavioral signals</p>
+          </div>
+        </div>
+
+        <div class="mood-main-grid">
+          <div class="card mood-panel">
+            <div class="mood-live-badge"><span class="live-pulse"></span>Live Detection</div>
+            <div class="current-mood-display">
+              <div class="mood-orb" id="moodOrb">
+                <span class="mood-orb-emoji" id="moodOrbEmoji">😓</span>
+              </div>
+              <div class="mood-current-info">
+                <div class="mood-current-label" id="moodCurrentLabel">Fatigued</div>
+                <div class="mood-current-time">Updated 8 minutes ago</div>
+                <div class="mood-confidence">
+                  <span>Confidence: </span>
+                  <div class="conf-bar"><div class="conf-fill" style="width:82%"></div></div>
+                  <span>82%</span>
+                </div>
+              </div>
+            </div>
+            <div class="mood-signals">
+              <div class="signal-row"><span class="signal-label">Typing Speed</span><span class="signal-val warn">↓ 23% below avg</span></div>
+              <div class="signal-row"><span class="signal-label">Response Time</span><span class="signal-val warn">↑ 2.4x slower</span></div>
+              <div class="signal-row"><span class="signal-label">Meeting Energy</span><span class="signal-val crit">Low</span></div>
+              <div class="signal-row"><span class="signal-label">Break Frequency</span><span class="signal-val ok">Normal</span></div>
+            </div>
+          </div>
+
+          <div class="mood-side">
+            <div class="card mood-history-card">
+              <div class="card-header-row"><h3 class="card-title">Today's Mood Journey</h3></div>
+              <div class="mood-timeline">
+                <div class="mt-item"><span class="mt-time">9:00 AM</span><span class="mt-emoji">😊</span><span class="mt-label">Energetic</span></div>
+                <div class="mt-item"><span class="mt-time">10:30 AM</span><span class="mt-emoji">😐</span><span class="mt-label">Neutral</span></div>
+                <div class="mt-item"><span class="mt-time">12:00 PM</span><span class="mt-emoji">😔</span><span class="mt-label">Drained</span></div>
+                <div class="mt-item active"><span class="mt-time">2:15 PM</span><span class="mt-emoji">😓</span><span class="mt-label">Fatigued</span></div>
+              </div>
+            </div>
+            <div class="card mood-reco-card">
+              <div class="card-header-row"><h3 class="card-title">AI Recommendations</h3></div>
+              <div class="reco-list">
+                <div class="reco-item">🧘 Take a 10-minute mindfulness break</div>
+                <div class="reco-item">🚶 Short walk recommended (3 PM slot)</div>
+                <div class="reco-item">💧 Hydration reminder — 2 more glasses</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== SECTION: TASKS ====== -->
+      <section class="page-section" id="section-tasks">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Smart Task Manager</h1>
+            <p class="section-sub">AI-prioritized tasks that adapt to your energy levels</p>
+          </div>
+        </div>
+
+        <div class="task-input-wrap">
+          <div class="task-input-card">
+            <input type="text" id="taskInput" class="task-input" placeholder="Add a new task…"/>
+            <div class="task-input-controls">
+              <select id="taskPriority" class="task-select">
+                <option value="fixed">🔴 Fixed</option>
+                <option value="flexible">🟡 Flexible</option>
+                <option value="low">🟢 Low Priority</option>
+              </select>
+              <button class="btn-primary" id="addTaskBtn">Add Task</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tasks-columns">
+          <div class="task-col">
+            <div class="task-col-header">
+              <span class="task-col-title">🔴 Fixed</span>
+              <span class="task-col-count" id="fixedCount">0</span>
+            </div>
+            <div class="task-list" id="fixedTasks"></div>
+          </div>
+          <div class="task-col">
+            <div class="task-col-header">
+              <span class="task-col-title">🟡 Flexible</span>
+              <span class="task-col-count" id="flexCount">0</span>
+            </div>
+            <div class="task-list" id="flexibleTasks"></div>
+          </div>
+          <div class="task-col">
+            <div class="task-col-header">
+              <span class="task-col-title">🟢 Low Priority</span>
+              <span class="task-col-count" id="lowCount">0</span>
+            </div>
+            <div class="task-list" id="lowTasks"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== SECTION: REPORT ====== -->
+      <section class="page-section" id="section-report">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Weekly Report</h1>
+            <p class="section-sub">April 7 – April 13, 2026</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn-outline">Download PDF</button>
+            <button class="btn-primary">Share Report</button>
+          </div>
+        </div>
+
+        <div class="report-grid">
+          <div class="card report-summary">
+            <div class="report-header-block">
+              <div class="report-week-badge">Week 15 · 2026</div>
+              <h2 class="report-headline">Your Wellness Summary</h2>
+              <p class="report-intro">This week showed early signs of burnout acceleration. Productivity remained strong but at a cost to personal well-being. AI recommends focused recovery actions before next sprint.</p>
+            </div>
+            <div class="report-metrics">
+              <div class="rm-card">
+                <div class="rm-num orange">72</div>
+                <div class="rm-label">Burnout Score</div>
+                <div class="rm-change">↑ 18% from last week</div>
+              </div>
+              <div class="rm-card">
+                <div class="rm-num blue">84%</div>
+                <div class="rm-label">Productivity</div>
+                <div class="rm-change">↑ 5% from last week</div>
+              </div>
+              <div class="rm-card">
+                <div class="rm-num green">3</div>
+                <div class="rm-label">Wellness Streak</div>
+                <div class="rm-change">🔥 Keep it going</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card ai-reco-card">
+            <div class="card-header-row"><h3 class="card-title">AI Recommendations</h3></div>
+            <div class="ai-recos">
+              <div class="ai-reco-item">
+                <div class="ai-reco-num">01</div>
+                <div class="ai-reco-text">
+                  <strong>Schedule No-Meeting Fridays</strong>
+                  <p>Your data shows 40% lower burnout on meeting-free days. Block Friday afternoons.</p>
+                </div>
+              </div>
+              <div class="ai-reco-item">
+                <div class="ai-reco-num">02</div>
+                <div class="ai-reco-text">
+                  <strong>Reduce async task switches</strong>
+                  <p>You switched contexts 67 times today. Batch similar tasks into 2-hour blocks.</p>
+                </div>
+              </div>
+              <div class="ai-reco-item">
+                <div class="ai-reco-num">03</div>
+                <div class="ai-reco-text">
+                  <strong>Team wellness check-in needed</strong>
+                  <p>Priya and Marcus are showing high stress indicators. Schedule 1:1s this week.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== SECTION: GAMIFICATION ====== -->
+      <section class="page-section" id="section-gamification">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Achievements</h1>
+            <p class="section-sub">Milestones earned through consistent well-being habits</p>
+          </div>
+        </div>
+
+        <div class="game-top">
+          <div class="card points-card">
+            <div class="points-icon">⚡</div>
+            <div class="points-num">2,840</div>
+            <div class="points-label">Wellness Points</div>
+            <div class="points-bar">
+              <div class="pb-fill" style="width: 71%"></div>
+            </div>
+            <div class="points-next">460 pts to next level</div>
+          </div>
+          <div class="card streak-card">
+            <div class="streak-icon">🔥</div>
+            <div class="streak-num">3</div>
+            <div class="streak-label">Day Streak</div>
+            <div class="streak-days">
+              <div class="sd-dot done">M</div>
+              <div class="sd-dot done">T</div>
+              <div class="sd-dot done">W</div>
+              <div class="sd-dot active">T</div>
+              <div class="sd-dot">F</div>
+            </div>
+          </div>
+          <div class="card level-card">
+            <div class="level-badge">Lv. 7</div>
+            <div class="level-title">Wellness Champion</div>
+            <div class="level-desc">You're in the top 15% of your organization</div>
+          </div>
+        </div>
+
+        <div class="card badges-card">
+          <div class="card-header-row"><h3 class="card-title">Earned Badges</h3></div>
+          <div class="badge-grid">
+            <div class="badge-item earned"><div class="badge-icon">🧘</div><div class="badge-name">Mindful Start</div></div>
+            <div class="badge-item earned"><div class="badge-icon">⚡</div><div class="badge-name">Power Focus</div></div>
+            <div class="badge-item earned"><div class="badge-icon">🌱</div><div class="badge-name">Growth Mode</div></div>
+            <div class="badge-item earned"><div class="badge-icon">🏆</div><div class="badge-name">Team MVP</div></div>
+            <div class="badge-item locked"><div class="badge-icon">🔒</div><div class="badge-name">7-Day Streak</div></div>
+            <div class="badge-item locked"><div class="badge-icon">🔒</div><div class="badge-name">Zen Master</div></div>
+            <div class="badge-item locked"><div class="badge-icon">🔒</div><div class="badge-name">Top 10%</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== SECTION: CHAT (Burnout Buddy) ====== -->
+      <section class="page-section" id="section-chat">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Burnout Buddy</h1>
+            <p class="section-sub">Your AI-powered wellness coach — always here to help</p>
+          </div>
+        </div>
+
+        <div class="chat-container">
+          <div class="chat-window" id="chatWindow">
+            <div class="chat-bubble assistant">
+              <div class="cb-avatar">🤖</div>
+              <div class="cb-content">
+                <div class="cb-name">Burnout Buddy</div>
+                <div class="cb-text">Hey Alex! I've been analyzing your patterns. You've had <strong>5 meetings today</strong> — that's above your average. I'd recommend a short break before your next task. How are you feeling right now?</div>
+                <div class="cb-time">2:14 PM</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-suggestions">
+            <button class="suggestion-btn" onclick="sendSuggestion(this)">I'm feeling overwhelmed</button>
+            <button class="suggestion-btn" onclick="sendSuggestion(this)">Show my burnout trend</button>
+            <button class="suggestion-btn" onclick="sendSuggestion(this)">Give me a wellness tip</button>
+            <button class="suggestion-btn" onclick="sendSuggestion(this)">Help me prioritize tasks</button>
+          </div>
+
+          <div class="chat-input-area">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Ask anything about your wellness…" />
+            <button class="chat-send" id="chatSend">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2L15 22 11 13 2 9l20-7z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
